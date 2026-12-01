@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-01T07:52:53.004137+00:00",
+  "timestamp": "2026-12-01T08:03:26.024869+00:00",
   "short_term": {
-    "timestamp": "2026-12-01T07:52:53.003491+00:00",
+    "timestamp": "2026-12-01T08:03:26.024210+00:00",
     "level": "CAUTION_DOWN",
     "score": -3,
     "buy_score": 0,
@@ -469,7 +469,7 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.2,
+    "long_term_age_h": 0.3,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
