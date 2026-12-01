@@ -130,6 +130,24 @@ def lagging_tickers(market_data):
     return sorted(k for k, v in market_data.items() if v is not None and len(v) and v.index[-1] < ref)
 
 
+def trim_to_spx(market_data):
+    """SPX 마지막 거래일보다 늦은 행 제거 (2026-12-01).
+    미국 휴장일(추수감사절 등)에도 VIX·DXY 등은 값이 찍혀, 전일 SPX와 섞여 v2 등급이 바뀐 사례(11/26)."""
+    spx = market_data.get("SPX")
+    if spx is None or len(spx) == 0:
+        return []
+    ref = spx.index[-1].date()
+    trimmed = []
+    for k, v in list(market_data.items()):
+        if v is None or len(v) == 0 or k == "SPX":
+            continue
+        keep = [d.date() <= ref for d in v.index]
+        if not all(keep):
+            market_data[k] = v[keep]
+            trimmed.append(k)
+    return sorted(trimmed)
+
+
 def fetch_yfinance(period="6mo"):
     """yfinance에서 6개월치 데이터 일괄 다운로드"""
     print(f"📡 yfinance fetch (period={period})...")
@@ -1117,6 +1135,9 @@ def main():
     
     # 1. yfinance fetch (1년치 — MA200 계산 위해)
     market_data = fetch_yfinance(period="1y")
+    ahead = trim_to_spx(market_data)
+    if ahead:
+        print(f"   ✂️ SPX 마지막 거래일 이후 행 제거(휴장일 값): {ahead}")
     spx = market_data.get("SPX")
     vix = market_data.get("VIX")
     if spx is None or len(spx) == 0 or vix is None or len(vix) == 0:
