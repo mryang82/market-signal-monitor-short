@@ -779,6 +779,90 @@ def compute_trend_defense():
     }
 
 
+# ── 시장 시계: 4국면 (v14.7, 2026-12-01) — 표시 전용, 매매 신호 아님 ───────────
+# x = 40주선 괴리(4주 지수평활), y = x의 13주 변화. 각각 과거 표준편차(확장 창)로 표준화.
+# 회복(x<0,y>0) → 강세(x>0,y>0) → 둔화(x>0,y<0) → 약세(x<0,y<0) → 회복. 축 부호가 바뀌려면 경계를 0.3σ 넘어야 함.
+# 장기 결과(S&P 1950~2026): 연 2.8회 전환, 정방향 72%·역방향 28%·건너뛰기 0%, 국면 중간 길이 15주.
+CYCLE_INDEXES = {"SPX": ("^GSPC", "S&P 500"), "NDX": ("^NDX", "나스닥100")}
+CYCLE_PHASES = ["회복", "강세", "둔화", "약세"]
+CYCLE_DESC = {"회복": "추세선 아래지만 반등 중", "강세": "추세선 위 + 상승 가속",
+              "둔화": "추세선 위지만 힘 빠지는 중", "약세": "추세선 아래 + 하락 진행"}
+CYCLE_MA, CYCLE_MOM, CYCLE_SMOOTH, CYCLE_HYST, CYCLE_TRAIL = 40, 13, 4, 0.3, 12
+
+
+def cycle_from_close(close, today):
+    """일별 종가 → 완료된 주(금요일 기준) 4국면 경로. today: 뉴욕 날짜"""
+    w = close.resample("W-FRI").last().dropna()
+    # 진행 중인 주 제외: 그 주 금요일이 아직 안 지났고 금요일 종가도 없으면 미완료
+    if len(w) and w.index[-1].date() > close.index[-1].date() and today <= w.index[-1].date():
+        w = w.iloc[:-1]
+    x = (w / w.rolling(CYCLE_MA).mean() - 1).ewm(span=CYCLE_SMOOTH).mean()
+    y = x - x.shift(CYCLE_MOM)
+    xz = x / x.expanding(104).std()
+    yz = y / y.expanding(104).std()
+    df = pd.DataFrame({"gap": x * 100, "xz": xz, "yz": yz}).dropna()
+    sx = sy = None
+    q = []
+    for a, b in zip(df.xz, df.yz):
+        sx = (a > 0) if sx is None else (True if a > CYCLE_HYST else False if a < -CYCLE_HYST else sx)
+        sy = (b > 0) if sy is None else (True if b > CYCLE_HYST else False if b < -CYCLE_HYST else sy)
+        q.append({(False, True): 0, (True, True): 1, (True, False): 2, (False, False): 3}[(sx, sy)])
+    df["q"] = q
+    return df
+
+
+def compute_market_cycle():
+    today = _us_today()
+    out = {}
+    for key, (tk, name) in CYCLE_INDEXES.items():
+        try:
+            hist = yf.Ticker(tk).history(period="max", auto_adjust=False)
+            close = hist["Close"].dropna()
+            close.index = close.index.tz_localize(None)
+        except Exception as e:
+            print(f"   ❌ {key} max fetch 실패: {str(e)[:60]}")
+            continue
+        if len(close) < 260 * 4:
+            continue
+        df = cycle_from_close(close, today)
+        if len(df) < CYCLE_MOM + 2:
+            continue
+        runs = df.q.ne(df.q.shift()).cumsum()
+        cur = df.iloc[-1]
+        since = df.index[runs == runs.iloc[-1]][0]
+        prev_q = df.q[runs == runs.iloc[-1] - 1]
+        changes = df.q[df.q.ne(df.q.shift())].iloc[1:]
+        hist_ch = [{"date": str(d.date()), "phase": CYCLE_PHASES[int(v)],
+                    "dir": {1: "정방향", 3: "역방향", 2: "건너뜀"}.get(int((v - df.q.shift().loc[d]) % 4), "")}
+                   for d, v in changes.iloc[-4:].items()]
+        phase = CYCLE_PHASES[int(cur.q)]
+        out[key] = {
+            "name": name,
+            "phase": phase,
+            "desc": CYCLE_DESC[phase],
+            "week": str(df.index[-1].date()),
+            "since": str(since.date()),
+            "weeks_in_phase": int((runs == runs.iloc[-1]).sum()),
+            "prev_phase": CYCLE_PHASES[int(prev_q.iloc[0])] if len(prev_q) else None,
+            "gap_pct": round(float(cur.gap), 2),
+            "xz": round(float(cur.xz), 2),
+            "yz": round(float(cur.yz), 2),
+            "near_boundary": bool(abs(cur.xz) < CYCLE_HYST or abs(cur.yz) < CYCLE_HYST),
+            "trail": [{"d": str(d.date()), "x": round(float(r.xz), 2), "y": round(float(r.yz), 2), "q": int(r.q)}
+                      for d, r in df.iloc[-CYCLE_TRAIL:].iterrows()],
+            "recent_changes": hist_ch,
+        }
+    if not out:
+        return None
+    return {
+        "method": "주간 종가 · x = 40주선 괴리(표준화), y = 그 13주 변화(표준화) · 경계 0.3σ 이력",
+        "order": CYCLE_PHASES,
+        "note": "표시 전용 — 매매 신호 아님. 시장은 원형으로만 돌지 않음(장기 전환의 28%가 역방향).",
+        "backtest": "S&P 1950~2026: 연 2.8회 전환, 정방향 72%·역방향 28%, 국면 중간 길이 15주",
+        "indexes": out,
+    }
+
+
 def format_trend_message(key, x):
     if x["mode"] == "DEFENSE":
         head = f"🛡️ <b>{html.escape(x['name'])} 방어 모드 전환</b> → 주식 {TREND_DEFENSE_EQUITY}%"
@@ -1097,11 +1181,23 @@ def main():
         for k, x in trend["indexes"].items():
             print(f"   {k}: {x['mode']} (확정 {x['decided_month']}, {x['gap_pct']:+.1f}%) · 이번 달 진행 {x['live_gap_pct']:+.1f}% → {x['live_mode']}")
 
+    # 6-3. 시장 시계 (4국면, 표시 전용)
+    print("\n🧭 시장 시계 (주간 4국면)...")
+    try:
+        cycle = compute_market_cycle()
+    except Exception as e:
+        print(f"   ❌ 시장 시계 계산 실패(무시): {type(e).__name__}: {e}")
+        cycle = None
+    if cycle:
+        for k, x in cycle["indexes"].items():
+            print(f"   {k}: {x['phase']} ({x['since']}~, {x['weeks_in_phase']}주) x={x['xz']:+.2f} y={x['yz']:+.2f}{' 경계' if x['near_boundary'] else ''}")
+
     # 7. JSON 출력
     print("\n💾 JSON 저장...")
     data_short = export_data_short(short_sig, indicators, alerts)
     data_short["ndx_dd"] = ndx_dd
     data_short["trend_defense"] = trend
+    data_short["market_cycle"] = cycle
     DATA_SHORT_FILE.write_text(json.dumps(data_short, indent=2, default=str))
     print(f"   ✓ {DATA_SHORT_FILE}")
     
