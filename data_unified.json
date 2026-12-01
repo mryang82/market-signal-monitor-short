@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-01T11:00:10.670301+00:00",
+  "timestamp": "2026-12-01T11:35:24.634526+00:00",
   "short_term": {
-    "timestamp": "2026-12-01T11:00:10.669603+00:00",
+    "timestamp": "2026-12-01T11:35:24.633967+00:00",
     "level": "CAUTION_DOWN",
     "score": -3,
     "buy_score": 0,
@@ -400,7 +400,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-01T10:55:13.124152+00:00",
+    "timestamp": "2026-12-01T11:14:48.368485+00:00",
     "level": "NEUTRAL",
     "score": 0.38,
     "regime": "LATE_CYCLE",
@@ -445,9 +445,9 @@
       "fg_date": "2026-11-27"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-01T10:55:13.101521+00:00",
+      "fetched_utc": "2026-12-01T11:14:48.329796+00:00",
       "top_score": 28.8,
-      "top_timestamp": "2026-12-01T10:39:31+00:00",
+      "top_timestamp": "2026-12-01T10:58:46+00:00",
       "top_previous_close": 29.1,
       "last_points": [
         {
@@ -459,7 +459,7 @@
           "v": 28.8
         },
         {
-          "t_utc": "2026-12-01T10:39",
+          "t_utc": "2026-12-01T10:58",
           "v": 28.8
         }
       ]
@@ -469,7 +469,7 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.1,
+    "long_term_age_h": 0.3,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
