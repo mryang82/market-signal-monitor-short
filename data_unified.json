@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-01T04:04:27.875827+00:00",
+  "timestamp": "2026-12-01T07:52:53.004137+00:00",
   "short_term": {
-    "timestamp": "2026-12-01T04:04:27.875348+00:00",
+    "timestamp": "2026-12-01T07:52:53.003491+00:00",
     "level": "CAUTION_DOWN",
     "score": -3,
     "buy_score": 0,
@@ -52,8 +52,8 @@
       "HYG_5d_chg": 0.37993044487174554,
       "XLP_XLY_ratio": 0.7582508802915724,
       "XLP_XLY_20d_chg": -2.1617241367527296,
-      "DXY": 104.34400177001953,
-      "DXY_20d_chg": 2.4185361042683873,
+      "DXY": 104.38999938964844,
+      "DXY_20d_chg": 2.4636849272650085,
       "TNX": 4.922999858856201,
       "TNX_5d_chg_bp": 1.0999679565429688,
       "KRE": 69.41999816894531,
@@ -63,8 +63,8 @@
       "IWM_SPX_20d_chg": 1.0871411182896251,
       "SOXX": 137.91000366210938,
       "SOXX_20d_chg": -12.25424364141875,
-      "NDX": 27065.431640625,
-      "RUT": 2751.25927734375
+      "NDX": 27065.4296875,
+      "RUT": 2751.260009765625
     },
     "backtest": {
       "PANIC_BUY": {
@@ -166,10 +166,241 @@
         "cost": "\uac15\uc138\uc7a5(2011-2026)\uc5d0\uc120 \uc5f0 2~3%p \uc190\ud574 \u2014 \ud070 \ud558\ub77d \ub300\ube44 \ubcf4\ud5d8\ub8cc",
         "limit": "\uae09\ub77d(1987, 2020)\uc740 \uc6d4\ub9d0 \ud310\uc815 \uc804\uc5d0 \ub300\ubd80\ubd84 \uc9c4\ud589 \u2192 \ub9c9\uc9c0 \ubabb\ud568"
       }
+    },
+    "market_cycle": {
+      "method": "\uc8fc\uac04 \uc885\uac00 \u00b7 x = 40\uc8fc\uc120 \uad34\ub9ac(\ud45c\uc900\ud654), y = \uadf8 13\uc8fc \ubcc0\ud654(\ud45c\uc900\ud654) \u00b7 \uacbd\uacc4 0.3\u03c3 \uc774\ub825",
+      "order": [
+        "\ud68c\ubcf5",
+        "\uac15\uc138",
+        "\ub454\ud654",
+        "\uc57d\uc138"
+      ],
+      "note": "\ud45c\uc2dc \uc804\uc6a9 \u2014 \ub9e4\ub9e4 \uc2e0\ud638 \uc544\ub2d8. \uc2dc\uc7a5\uc740 \uc6d0\ud615\uc73c\ub85c\ub9cc \ub3cc\uc9c0 \uc54a\uc74c(\uc7a5\uae30 \uc804\ud658\uc758 28%\uac00 \uc5ed\ubc29\ud5a5).",
+      "backtest": "S&P 1950~2026: \uc5f0 2.8\ud68c \uc804\ud658, \uc815\ubc29\ud5a5 72%\u00b7\uc5ed\ubc29\ud5a5 28%, \uad6d\uba74 \uc911\uac04 \uae38\uc774 15\uc8fc",
+      "indexes": {
+        "SPX": {
+          "name": "S&P 500",
+          "phase": "\ub454\ud654",
+          "desc": "\ucd94\uc138\uc120 \uc704\uc9c0\ub9cc \ud798 \ube60\uc9c0\ub294 \uc911",
+          "week": "2026-11-27",
+          "since": "2026-11-06",
+          "weeks_in_phase": 4,
+          "prev_phase": "\uac15\uc138",
+          "gap_pct": -0.64,
+          "xz": -0.07,
+          "yz": -1.13,
+          "near_boundary": true,
+          "trail": [
+            {
+              "d": "2026-09-11",
+              "x": 0.85,
+              "y": -0.1,
+              "q": 1
+            },
+            {
+              "d": "2026-09-18",
+              "x": 0.79,
+              "y": -0.17,
+              "q": 1
+            },
+            {
+              "d": "2026-09-25",
+              "x": 0.8,
+              "y": -0.04,
+              "q": 1
+            },
+            {
+              "d": "2026-10-02",
+              "x": 0.78,
+              "y": -0.07,
+              "q": 1
+            },
+            {
+              "d": "2026-10-09",
+              "x": 0.81,
+              "y": -0.1,
+              "q": 1
+            },
+            {
+              "d": "2026-10-16",
+              "x": 0.72,
+              "y": -0.13,
+              "q": 1
+            },
+            {
+              "d": "2026-10-23",
+              "x": 0.63,
+              "y": -0.13,
+              "q": 1
+            },
+            {
+              "d": "2026-10-30",
+              "x": 0.54,
+              "y": -0.22,
+              "q": 1
+            },
+            {
+              "d": "2026-11-06",
+              "x": 0.35,
+              "y": -0.6,
+              "q": 2
+            },
+            {
+              "d": "2026-11-13",
+              "x": 0.35,
+              "y": -0.71,
+              "q": 2
+            },
+            {
+              "d": "2026-11-20",
+              "x": -0.06,
+              "y": -1.13,
+              "q": 2
+            },
+            {
+              "d": "2026-11-27",
+              "x": -0.07,
+              "y": -1.13,
+              "q": 2
+            }
+          ],
+          "recent_changes": [
+            {
+              "date": "2025-06-27",
+              "phase": "\uac15\uc138",
+              "dir": "\uc815\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-01-30",
+              "phase": "\ub454\ud654",
+              "dir": "\uc815\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-05-22",
+              "phase": "\uac15\uc138",
+              "dir": "\uc5ed\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-11-06",
+              "phase": "\ub454\ud654",
+              "dir": "\uc815\ubc29\ud5a5"
+            }
+          ]
+        },
+        "NDX": {
+          "name": "\ub098\uc2a4\ub2e5100",
+          "phase": "\uc57d\uc138",
+          "desc": "\ucd94\uc138\uc120 \uc544\ub798 + \ud558\ub77d \uc9c4\ud589",
+          "week": "2026-11-27",
+          "since": "2026-11-20",
+          "weeks_in_phase": 2,
+          "prev_phase": "\ub454\ud654",
+          "gap_pct": -4.38,
+          "xz": -0.37,
+          "yz": -1.33,
+          "near_boundary": false,
+          "trail": [
+            {
+              "d": "2026-09-11",
+              "x": 0.75,
+              "y": -0.59,
+              "q": 2
+            },
+            {
+              "d": "2026-09-18",
+              "x": 0.74,
+              "y": -0.69,
+              "q": 2
+            },
+            {
+              "d": "2026-09-25",
+              "x": 0.84,
+              "y": -0.43,
+              "q": 2
+            },
+            {
+              "d": "2026-10-02",
+              "x": 0.9,
+              "y": -0.27,
+              "q": 2
+            },
+            {
+              "d": "2026-10-09",
+              "x": 0.93,
+              "y": -0.24,
+              "q": 2
+            },
+            {
+              "d": "2026-10-16",
+              "x": 0.73,
+              "y": -0.27,
+              "q": 2
+            },
+            {
+              "d": "2026-10-23",
+              "x": 0.57,
+              "y": -0.25,
+              "q": 2
+            },
+            {
+              "d": "2026-10-30",
+              "x": 0.39,
+              "y": -0.34,
+              "q": 2
+            },
+            {
+              "d": "2026-11-06",
+              "x": 0.11,
+              "y": -0.78,
+              "q": 2
+            },
+            {
+              "d": "2026-11-13",
+              "x": 0.05,
+              "y": -0.95,
+              "q": 2
+            },
+            {
+              "d": "2026-11-20",
+              "x": -0.34,
+              "y": -1.33,
+              "q": 3
+            },
+            {
+              "d": "2026-11-27",
+              "x": -0.37,
+              "y": -1.33,
+              "q": 3
+            }
+          ],
+          "recent_changes": [
+            {
+              "date": "2026-01-23",
+              "phase": "\ub454\ud654",
+              "dir": "\uc815\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-05-08",
+              "phase": "\uac15\uc138",
+              "dir": "\uc5ed\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-08-21",
+              "phase": "\ub454\ud654",
+              "dir": "\uc815\ubc29\ud5a5"
+            },
+            {
+              "date": "2026-11-20",
+              "phase": "\uc57d\uc138",
+              "dir": "\uc815\ubc29\ud5a5"
+            }
+          ]
+        }
+      }
     }
   },
   "long_term": {
-    "timestamp": "2026-12-01T03:48:53.202850+00:00",
+    "timestamp": "2026-12-01T07:42:53.812250+00:00",
     "level": "NEUTRAL",
     "score": 0.38,
     "regime": "LATE_CYCLE",
@@ -188,7 +419,7 @@
     "hy_6m_ago": 272,
     "yc": 0.25,
     "missing": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
@@ -203,23 +434,32 @@
       "yc_threshold": 0.3,
       "desc": "LATE_CYCLE: HY 350bp \uc774\uc0c1 \uadf8\ub9ac\uace0 2s10s 0.3% \ubbf8\ub9cc \u2192 \ub9e4\ub3c4 \uac00\uc911\uce58 1.10x, \ub9e4\uc218 0.95x"
     },
+    "asof": "2026-11-30",
+    "fg_date": "2026-11-30",
     "fg_provisional": true,
+    "confirmed": {
+      "date": "2026-11-27",
+      "level": "NEUTRAL",
+      "score": 0.38,
+      "fg": 29,
+      "fg_date": "2026-11-27"
+    },
     "fg_debug": {
-      "fetched_utc": "2026-12-01T03:48:53.197672+00:00",
+      "fetched_utc": "2026-12-01T07:42:53.773194+00:00",
       "top_score": 29.1,
-      "top_timestamp": "2026-11-30T23:59:50+00:00",
-      "top_previous_close": 24.9,
+      "top_timestamp": "2026-12-01T01:00:00+00:00",
+      "top_previous_close": 29.1,
       "last_points": [
-        {
-          "t_utc": "2026-11-27T00:00",
-          "v": 29.5
-        },
         {
           "t_utc": "2026-11-30T00:00",
           "v": 29.1
         },
         {
-          "t_utc": "2026-11-30T23:59",
+          "t_utc": "2026-12-01T00:00",
+          "v": 29.1
+        },
+        {
+          "t_utc": "2026-12-01T01:00",
           "v": 29.1
         }
       ]
@@ -229,12 +469,12 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.3,
+    "long_term_age_h": 0.2,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
     "lagging_tickers": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "trend_missing": []
   }
 }
