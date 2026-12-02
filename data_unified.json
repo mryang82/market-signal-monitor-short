@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-01T11:35:24.634526+00:00",
+  "timestamp": "2026-12-02T11:56:04.663843+00:00",
   "short_term": {
-    "timestamp": "2026-12-01T11:35:24.633967+00:00",
-    "level": "CAUTION_DOWN",
-    "score": -3,
+    "timestamp": "2026-12-02T11:56:04.663206+00:00",
+    "level": "NEUTRAL",
+    "score": 0,
     "buy_score": 0,
-    "sell_score": -3,
+    "sell_score": -1,
     "pillars": {
-      "A_price_momentum": 2,
+      "A_price_momentum": 0,
       "B_drawdown": 0,
       "C_credit_rotation": 0,
       "D_macro_stress": 1
@@ -15,56 +15,43 @@
     "triggers_buy": [],
     "triggers_sell": [
       {
-        "name": "SPX 20d < -3%",
-        "weight": 2,
-        "pillar": "A"
-      },
-      {
         "name": "VIX 18-25 (elevated)",
         "weight": 1,
         "pillar": "D"
       }
     ],
-    "context_alerts": [
-      {
-        "id": "soxx_20d",
-        "level": "high",
-        "title": "\ubc18\ub3c4\uccb4 \uc57d\uc138",
-        "desc": "SOXX 20\uc77c -12.3% (\uc704\ud5d8\uc790\uc0b0 \uc120\ud589)",
-        "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
-      }
-    ],
+    "context_alerts": [],
     "indicators": {
-      "SPX": 7344.72998046875,
-      "SPX_5d_chg": 6.2853158093363115,
-      "SPX_20d_chg": -3.104718679478069,
-      "SPX_pct_above_MA50": -3.226465579393367,
-      "SPX_pct_above_MA200": -0.16448431161646404,
-      "VIX": 21.959999084472656,
-      "VIX_5d_chg": -17.505640901005094,
-      "VIX3M": 22.6299991607666,
-      "VIX_VIX3M_ratio": 0.9703932787829919,
-      "VIX9D": 22.889999389648438,
-      "VIX9D_VIX_ratio": 1.0423497424384394,
-      "VVIX": 100.91000366210938,
-      "SKEW": 148.4600067138672,
-      "HYG": 76.62000274658203,
-      "HYG_5d_chg": 0.37993044487174554,
-      "XLP_XLY_ratio": 0.7582508802915724,
-      "XLP_XLY_20d_chg": -2.1617241367527296,
-      "DXY": 104.38999938964844,
-      "DXY_20d_chg": 2.4636849272650085,
-      "TNX": 4.922999858856201,
-      "TNX_5d_chg_bp": 1.0999679565429688,
-      "KRE": 69.41999816894531,
-      "KRE_5d_chg": 1.610068031373868,
-      "KRE_20d_chg": -3.596728080059375,
-      "IWM_SPX_ratio": 0.03725120008919022,
-      "IWM_SPX_20d_chg": 1.0871411182896251,
-      "SOXX": 137.91000366210938,
-      "SOXX_20d_chg": -12.25424364141875,
-      "NDX": 27065.4296875,
-      "RUT": 2751.260009765625
+      "SPX": 7404.2001953125,
+      "SPX_5d_chg": 2.307950141292614,
+      "SPX_20d_chg": -1.8192869866059058,
+      "SPX_pct_above_MA50": -2.350125348361809,
+      "SPX_pct_above_MA200": 0.6050437740042547,
+      "VIX": 19.260000228881836,
+      "VIX_5d_chg": -26.934750444131474,
+      "VIX3M": 20.780000686645508,
+      "VIX_VIX3M_ratio": 0.9268527234101336,
+      "VIX9D": 19.40999984741211,
+      "VIX9D_VIX_ratio": 1.0077881420948966,
+      "VVIX": 89.93000030517578,
+      "SKEW": 152.5800018310547,
+      "HYG": 76.23999786376953,
+      "HYG_5d_chg": -0.3659158279932351,
+      "XLP_XLY_ratio": 0.7455728021801932,
+      "XLP_XLY_20d_chg": -3.009046284241579,
+      "DXY": 104.72000122070312,
+      "DXY_20d_chg": 2.918920118627155,
+      "TNX": 5.053999900817871,
+      "TNX_5d_chg_bp": 13.599967956542969,
+      "KRE": 68.88999938964844,
+      "KRE_5d_chg": -0.9347160157050949,
+      "KRE_20d_chg": -6.564497147591686,
+      "IWM_SPX_ratio": 0.037211310032932376,
+      "IWM_SPX_20d_chg": 0.5321183356218118,
+      "SOXX": 144.86000061035156,
+      "SOXX_20d_chg": -4.203676337406104,
+      "NDX": 27523.76953125,
+      "RUT": 2766.06005859375
     },
     "backtest": {
       "PANIC_BUY": {
@@ -99,16 +86,16 @@
     },
     "ndx_dd": {
       "grade": "\u2605\u2605",
-      "ndx": 27065.43,
-      "ndx_date": "2026-11-30",
-      "dd_pct": -13.32,
+      "ndx": 27523.77,
+      "ndx_date": "2026-12-01",
+      "dd_pct": -11.85,
       "high_52w": 31224.47,
       "high_52w_date": "2026-10-06",
       "trigger_level": 28102.0,
       "triggered_today": false,
       "active": false,
       "last_event_date": "2026-11-02",
-      "days_since_event": 19,
+      "days_since_event": 20,
       "backtest": {
         "period": "2011-2026",
         "events": 21,
@@ -136,12 +123,12 @@
           "sma10": 7344.8,
           "gap_pct": -0.0,
           "changed_this_month": true,
-          "live_price": 7344.73,
-          "live_date": "2026-11-30",
-          "live_sma10": 7344.8,
-          "live_gap_pct": -0.0,
-          "live_mode": "DEFENSE",
-          "flip_risk": false
+          "live_price": 7404.2,
+          "live_date": "2026-12-01",
+          "live_sma10": 7397.34,
+          "live_gap_pct": 0.09,
+          "live_mode": "NORMAL",
+          "flip_risk": true
         },
         "NDX": {
           "name": "\ub098\uc2a4\ub2e5100",
@@ -152,10 +139,10 @@
           "sma10": 28035.18,
           "gap_pct": -3.46,
           "changed_this_month": true,
-          "live_price": 27065.43,
-          "live_date": "2026-11-30",
-          "live_sma10": 28035.18,
-          "live_gap_pct": -3.46,
+          "live_price": 27523.77,
+          "live_date": "2026-12-01",
+          "live_sma10": 28291.56,
+          "live_gap_pct": -2.71,
           "live_mode": "DEFENSE",
           "flip_risk": false
         }
@@ -400,67 +387,67 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-01T11:14:48.368485+00:00",
+    "timestamp": "2026-12-02T11:46:15.883510+00:00",
     "level": "NEUTRAL",
-    "score": 0.38,
+    "score": -0.11,
     "regime": "LATE_CYCLE",
-    "spx": 7345,
+    "spx": 7404,
     "spx_high": 7819,
-    "spx_ma200": 7357,
-    "ixic": 24479,
+    "spx_ma200": 7360,
+    "ixic": 24800,
     "ixic_high": 27600,
-    "vix": 22.0,
-    "vix_3m": 18.8,
-    "vix_3m_ago": 14.3,
-    "fg": 29,
-    "fg_1m_ago": 26,
-    "rsi_w": 40.7,
-    "hy": 368,
-    "hy_6m_ago": 272,
-    "yc": 0.25,
+    "vix": 19.3,
+    "vix_3m": 18.9,
+    "vix_3m_ago": 14.5,
+    "fg": 31,
+    "fg_1m_ago": 19,
+    "rsi_w": 42.5,
+    "hy": 360,
+    "hy_6m_ago": 271,
+    "yc": 0.19,
     "missing": [],
     "intraday_excluded": true,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
-      "gap": 1.12,
+      "gap": 1.61,
       "capped": null
     },
     "late_cycle": {
       "status": "ACTIVE",
-      "hy": 368,
+      "hy": 360,
       "hy_threshold": 350.0,
-      "yc": 0.25,
+      "yc": 0.19,
       "yc_threshold": 0.3,
       "desc": "LATE_CYCLE: HY 350bp \uc774\uc0c1 \uadf8\ub9ac\uace0 2s10s 0.3% \ubbf8\ub9cc \u2192 \ub9e4\ub3c4 \uac00\uc911\uce58 1.10x, \ub9e4\uc218 0.95x"
     },
-    "asof": "2026-11-30",
-    "fg_date": "2026-11-30",
+    "asof": "2026-12-01",
+    "fg_date": "2026-12-01",
     "fg_provisional": true,
     "confirmed": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "level": "NEUTRAL",
       "score": 0.38,
-      "fg": 29,
-      "fg_date": "2026-11-27"
+      "fg": 30,
+      "fg_date": "2026-11-30"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-01T11:14:48.329796+00:00",
-      "top_score": 28.8,
-      "top_timestamp": "2026-12-01T10:58:46+00:00",
-      "top_previous_close": 29.1,
+      "fetched_utc": "2026-12-02T11:46:15.858473+00:00",
+      "top_score": 30.8,
+      "top_timestamp": "2026-12-02T11:28:01+00:00",
+      "top_previous_close": 35.0,
       "last_points": [
         {
-          "t_utc": "2026-11-30T00:00",
-          "v": 28.8
-        },
-        {
           "t_utc": "2026-12-01T00:00",
-          "v": 28.8
+          "v": 30.8
         },
         {
-          "t_utc": "2026-12-01T10:58",
-          "v": 28.8
+          "t_utc": "2026-12-02T00:00",
+          "v": 30.8
+        },
+        {
+          "t_utc": "2026-12-02T11:28",
+          "v": 30.8
         }
       ]
     }
@@ -469,7 +456,7 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.3,
+    "long_term_age_h": 0.2,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
