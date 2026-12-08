@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-08T07:46:16.824349+00:00",
+  "timestamp": "2026-12-08T08:03:16.668397+00:00",
   "short_term": {
-    "timestamp": "2026-12-08T07:46:16.823795+00:00",
+    "timestamp": "2026-12-08T08:03:16.667712+00:00",
     "level": "CAUTION_DOWN",
     "score": -3,
     "buy_score": 0,
@@ -405,7 +405,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-08T07:43:13.552997+00:00",
+    "timestamp": "2026-12-08T07:54:22.681839+00:00",
     "level": "NEUTRAL",
     "score": 0.76,
     "regime": "LATE_CYCLE",
@@ -450,7 +450,7 @@
       "fg_date": "2026-12-04"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-08T07:43:13.512372+00:00",
+      "fetched_utc": "2026-12-08T07:54:22.642116+00:00",
       "top_score": 32.0,
       "top_timestamp": "2026-12-08T01:00:00+00:00",
       "top_previous_close": 32.0,
