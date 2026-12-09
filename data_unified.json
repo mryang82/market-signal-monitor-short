@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-09T00:14:24.627420+00:00",
+  "timestamp": "2026-12-09T06:52:45.074209+00:00",
   "short_term": {
-    "timestamp": "2026-12-09T00:14:24.626706+00:00",
+    "timestamp": "2026-12-09T06:52:45.073602+00:00",
     "level": "SHIFT_DOWN",
     "score": -7,
     "buy_score": 0,
@@ -69,8 +69,8 @@
       "HYG_5d_chg": -0.03934782284553684,
       "XLP_XLY_ratio": 0.7848792682031269,
       "XLP_XLY_20d_chg": 4.498011398117097,
-      "DXY": 104.75299835205078,
-      "DXY_20d_chg": 3.05262841081404,
+      "DXY": 104.73999786376953,
+      "DXY_20d_chg": 3.0398389488503375,
       "TNX": 5.004000186920166,
       "TNX_5d_chg_bp": -4.999971389770508,
       "KRE": 65.62999725341797,
@@ -80,8 +80,8 @@
       "IWM_SPX_20d_chg": -0.39091754276903146,
       "SOXX": 130.9499969482422,
       "SOXX_20d_chg": -10.772688845976575,
-      "NDX": 26691.376953125,
-      "RUT": 2716.49462890625
+      "NDX": 26691.380859375,
+      "RUT": 2716.489990234375
     },
     "backtest": {
       "PANIC_BUY": {
@@ -417,7 +417,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-09T00:03:34.986775+00:00",
+    "timestamp": "2026-12-09T06:45:36.807746+00:00",
     "level": "NEUTRAL",
     "score": 0.76,
     "regime": "LATE_CYCLE",
@@ -436,7 +436,7 @@
     "hy_6m_ago": 278,
     "yc": 0.22,
     "missing": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
@@ -462,22 +462,22 @@
       "fg_date": "2026-12-07"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-09T00:03:34.964841+00:00",
-      "top_score": 30.7,
-      "top_timestamp": "2026-12-08T23:42:59+00:00",
-      "top_previous_close": 32.0,
+      "fetched_utc": "2026-12-09T06:45:36.786239+00:00",
+      "top_score": 30.6,
+      "top_timestamp": "2026-12-09T01:00:00+00:00",
+      "top_previous_close": 30.7,
       "last_points": [
         {
-          "t_utc": "2026-12-07T00:00",
-          "v": 31.3
-        },
-        {
           "t_utc": "2026-12-08T00:00",
-          "v": 30.7
+          "v": 30.6
         },
         {
-          "t_utc": "2026-12-08T23:42",
-          "v": 30.7
+          "t_utc": "2026-12-09T00:00",
+          "v": 30.6
+        },
+        {
+          "t_utc": "2026-12-09T01:00",
+          "v": 30.6
         }
       ]
     }
@@ -486,12 +486,12 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.2,
+    "long_term_age_h": 0.1,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
     "lagging_tickers": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "trend_missing": []
   }
 }
