@@ -1,31 +1,44 @@
 {
-  "timestamp": "2026-12-10T11:08:34.942811+00:00",
-  "level": "SHIFT_DOWN",
-  "score": -6,
-  "buy_score": 0,
-  "sell_score": -6,
+  "timestamp": "2026-12-11T06:43:56.456299+00:00",
+  "level": "SHIFT_UP",
+  "score": 5,
+  "buy_score": 5,
+  "sell_score": -7,
   "pillars": {
-    "A_price_momentum": 2,
-    "B_drawdown": 0,
+    "A_price_momentum": 3,
+    "B_drawdown": 1,
     "C_credit_rotation": 3,
-    "D_macro_stress": 1
+    "D_macro_stress": 0
   },
-  "triggers_buy": [],
+  "triggers_buy": [
+    {
+      "name": "VIX 25-30",
+      "weight": 2
+    },
+    {
+      "name": "SPX 5d -3~-5%",
+      "weight": 2
+    },
+    {
+      "name": "VIX/VIX3M > 1.0 (BW)",
+      "weight": 1
+    }
+  ],
   "triggers_sell": [
     {
-      "name": "SPX 20d < -3%",
-      "weight": 2,
+      "name": "SPX 20d < -5%",
+      "weight": 3,
       "pillar": "A"
+    },
+    {
+      "name": "SPX MA200 -2~-5%",
+      "weight": 1,
+      "pillar": "B"
     },
     {
       "name": "XLP/XLY 20d > +4% (defensive rotation)",
       "weight": 3,
       "pillar": "C"
-    },
-    {
-      "name": "VIX 18-25 (elevated)",
-      "weight": 1,
-      "pillar": "D"
     }
   ],
   "context_alerts": [
@@ -33,41 +46,48 @@
       "id": "kre_20d",
       "level": "high",
       "title": "\uc740\ud589 \uc2a4\ud2b8\ub808\uc2a4",
-      "desc": "KRE 20\uc77c -10.9% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
+      "desc": "KRE 20\uc77c -12.6% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
+      "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
+    },
+    {
+      "id": "soxx_20d",
+      "level": "high",
+      "title": "\ubc18\ub3c4\uccb4 \uc57d\uc138",
+      "desc": "SOXX 20\uc77c -17.2% (\uc704\ud5d8\uc790\uc0b0 \uc120\ud589)",
       "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
     }
   ],
   "indicators": {
-    "SPX": 7258.06982421875,
-    "SPX_5d_chg": -1.9346698527093031,
-    "SPX_20d_chg": -3.4950510830290327,
-    "SPX_pct_above_MA50": -3.6596679620883976,
-    "SPX_pct_above_MA200": -1.555623040574594,
-    "VIX": 20.729999542236328,
-    "VIX_5d_chg": 12.785639220734947,
-    "VIX3M": 22.079999923706055,
-    "VIX_VIX3M_ratio": 0.9388586781642011,
-    "VIX9D": 21.690000534057617,
-    "VIX9D_VIX_ratio": 1.0463097449599714,
-    "VVIX": 99.33000183105469,
-    "SKEW": 137.02000427246094,
-    "HYG": 76.33999633789062,
-    "HYG_5d_chg": 0.013093811864517413,
-    "XLP_XLY_ratio": 0.7830520101666864,
-    "XLP_XLY_20d_chg": 4.128803132446479,
-    "DXY": 104.6500015258789,
-    "DXY_20d_chg": 2.3672093216078105,
-    "TNX": 4.936999797821045,
-    "TNX_5d_chg_bp": -13.900041580200195,
-    "KRE": 65.1500015258789,
-    "KRE_5d_chg": -4.821030780846547,
-    "KRE_20d_chg": -10.863312641726786,
-    "IWM_SPX_ratio": 0.037536150662580786,
-    "IWM_SPX_20d_chg": 0.615432928664994,
-    "SOXX": 135.5500030517578,
-    "SOXX_20d_chg": -7.5312051039864825,
-    "NDX": 26852.439453125,
-    "RUT": 2734.860107421875
+    "SPX": 7046.56982421875,
+    "SPX_5d_chg": -4.85297228993119,
+    "SPX_20d_chg": -7.5178041704663245,
+    "SPX_pct_above_MA50": -6.316565702814536,
+    "SPX_pct_above_MA200": -4.430799835245791,
+    "VIX": 26.229999542236328,
+    "VIX_5d_chg": 42.09101215123725,
+    "VIX3M": 25.829999923706055,
+    "VIX_VIX3M_ratio": 1.0154858544216705,
+    "VIX9D": 28.34000015258789,
+    "VIX9D_VIX_ratio": 1.0804422663810564,
+    "VVIX": 115.5199966430664,
+    "SKEW": 140.11000061035156,
+    "HYG": 75.94999694824219,
+    "HYG_5d_chg": -0.49784471858599355,
+    "XLP_XLY_ratio": 0.7862014968717215,
+    "XLP_XLY_20d_chg": 4.015878186238031,
+    "DXY": 105.66999816894531,
+    "DXY_20d_chg": 2.681949673131867,
+    "TNX": 4.928999900817871,
+    "TNX_5d_chg_bp": -14.700031280517578,
+    "KRE": 63.75,
+    "KRE_5d_chg": -4.879135790593492,
+    "KRE_20d_chg": -12.611374000151853,
+    "IWM_SPX_ratio": 0.03748348650076656,
+    "IWM_SPX_20d_chg": 0.8869711668394675,
+    "SOXX": 128.74000549316406,
+    "SOXX_20d_chg": -17.155720367067172,
+    "NDX": 25980.119140625,
+    "RUT": 2653.030029296875
   },
   "backtest": {
     "PANIC_BUY": {
@@ -102,16 +122,16 @@
   },
   "ndx_dd": {
     "grade": "\u2605\u2605",
-    "ndx": 26852.44,
-    "ndx_date": "2026-12-09",
-    "dd_pct": -14.0,
+    "ndx": 25980.12,
+    "ndx_date": "2026-12-10",
+    "dd_pct": -16.8,
     "high_52w": 31224.47,
     "high_52w_date": "2026-10-06",
     "trigger_level": 28102.0,
     "triggered_today": false,
     "active": false,
     "last_event_date": "2026-11-02",
-    "days_since_event": 26,
+    "days_since_event": 27,
     "backtest": {
       "period": "2011-2026",
       "events": 21,
@@ -139,10 +159,10 @@
         "sma10": 7344.8,
         "gap_pct": -0.0,
         "changed_this_month": true,
-        "live_price": 7258.07,
-        "live_date": "2026-12-09",
-        "live_sma10": 7382.72,
-        "live_gap_pct": -1.69,
+        "live_price": 7046.57,
+        "live_date": "2026-12-10",
+        "live_sma10": 7361.57,
+        "live_gap_pct": -4.28,
         "live_mode": "DEFENSE",
         "flip_risk": false
       },
@@ -155,10 +175,10 @@
         "sma10": 28035.18,
         "gap_pct": -3.46,
         "changed_this_month": true,
-        "live_price": 26852.44,
-        "live_date": "2026-12-09",
-        "live_sma10": 28224.42,
-        "live_gap_pct": -4.86,
+        "live_price": 25980.12,
+        "live_date": "2026-12-10",
+        "live_sma10": 28137.19,
+        "live_gap_pct": -7.67,
         "live_mode": "DEFENSE",
         "flip_risk": false
       }
