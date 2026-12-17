@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-17T03:05:08.299662+00:00",
+  "timestamp": "2026-12-17T18:34:27.092641+00:00",
   "level": "CAUTION_UP",
   "score": 2,
   "buy_score": 2,
-  "sell_score": -5,
+  "sell_score": -6,
   "pillars": {
     "A_price_momentum": 2,
     "B_drawdown": 2,
     "C_credit_rotation": 0,
-    "D_macro_stress": 1
+    "D_macro_stress": 2
   },
   "triggers_buy": [
     {
@@ -26,6 +26,11 @@
       "name": "SPX MA200 -5~-10% (downtrend)",
       "weight": 2,
       "pillar": "B"
+    },
+    {
+      "name": "DXY 20d > +3% (USD strength)",
+      "weight": 2,
+      "pillar": "D"
     },
     {
       "name": "VIX 18-25 (elevated)",
@@ -60,8 +65,8 @@
     "HYG_5d_chg": -0.3405744292744872,
     "XLP_XLY_ratio": 0.7740227636409169,
     "XLP_XLY_20d_chg": -0.898682103011128,
-    "DXY": 106.47000122070312,
-    "DXY_20d_chg": 2.879508569375333,
+    "DXY": 106.62000274658203,
+    "DXY_20d_chg": 3.0244515870342603,
     "TNX": 4.894999980926514,
     "TNX_5d_chg_bp": -4.199981689453125,
     "KRE": 60.540000915527344,
@@ -71,8 +76,8 @@
     "IWM_SPX_20d_chg": 1.1428664438545733,
     "SOXX": 136.83999633789062,
     "SOXX_20d_chg": -3.265948081934922,
-    "NDX": 26252.681640625,
-    "RUT": 2606.77099609375
+    "NDX": 26252.6796875,
+    "RUT": 2606.77001953125
   },
   "backtest": {
     "PANIC_BUY": {

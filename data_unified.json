@@ -1,16 +1,16 @@
 {
-  "timestamp": "2026-12-17T03:05:08.300195+00:00",
+  "timestamp": "2026-12-17T18:34:27.093380+00:00",
   "short_term": {
-    "timestamp": "2026-12-17T03:05:08.299662+00:00",
+    "timestamp": "2026-12-17T18:34:27.092641+00:00",
     "level": "CAUTION_UP",
     "score": 2,
     "buy_score": 2,
-    "sell_score": -5,
+    "sell_score": -6,
     "pillars": {
       "A_price_momentum": 2,
       "B_drawdown": 2,
       "C_credit_rotation": 0,
-      "D_macro_stress": 1
+      "D_macro_stress": 2
     },
     "triggers_buy": [
       {
@@ -28,6 +28,11 @@
         "name": "SPX MA200 -5~-10% (downtrend)",
         "weight": 2,
         "pillar": "B"
+      },
+      {
+        "name": "DXY 20d > +3% (USD strength)",
+        "weight": 2,
+        "pillar": "D"
       },
       {
         "name": "VIX 18-25 (elevated)",
@@ -62,8 +67,8 @@
       "HYG_5d_chg": -0.3405744292744872,
       "XLP_XLY_ratio": 0.7740227636409169,
       "XLP_XLY_20d_chg": -0.898682103011128,
-      "DXY": 106.47000122070312,
-      "DXY_20d_chg": 2.879508569375333,
+      "DXY": 106.62000274658203,
+      "DXY_20d_chg": 3.0244515870342603,
       "TNX": 4.894999980926514,
       "TNX_5d_chg_bp": -4.199981689453125,
       "KRE": 60.540000915527344,
@@ -73,8 +78,8 @@
       "IWM_SPX_20d_chg": 1.1428664438545733,
       "SOXX": 136.83999633789062,
       "SOXX_20d_chg": -3.265948081934922,
-      "NDX": 26252.681640625,
-      "RUT": 2606.77099609375
+      "NDX": 26252.6796875,
+      "RUT": 2606.77001953125
     },
     "backtest": {
       "PANIC_BUY": {
@@ -410,7 +415,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-17T02:52:48.510705+00:00",
+    "timestamp": "2026-12-17T18:24:33.173194+00:00",
     "level": "WATCH",
     "score": 2.47,
     "regime": "LATE_CYCLE",
@@ -422,14 +427,14 @@
     "vix": 23.8,
     "vix_3m": 20.0,
     "vix_3m_ago": 14.9,
-    "fg": 23,
+    "fg": 28,
     "fg_1m_ago": 31,
     "rsi_w": 34.4,
-    "hy": 391,
-    "hy_6m_ago": 263,
+    "hy": 389,
+    "hy_6m_ago": 266,
     "yc": 0.17,
     "missing": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "proximity": {
       "next_level": "BUY",
       "next_threshold": 4.0,
@@ -438,7 +443,7 @@
     },
     "late_cycle": {
       "status": "ACTIVE",
-      "hy": 391,
+      "hy": 389,
       "hy_threshold": 350.0,
       "yc": 0.17,
       "yc_threshold": 0.3,
@@ -446,31 +451,31 @@
     },
     "asof": "2026-12-16",
     "fg_date": "2026-12-16",
-    "fg_provisional": true,
+    "fg_provisional": false,
     "confirmed": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "level": "WATCH",
       "score": 2.47,
-      "fg": 24,
-      "fg_date": "2026-12-15"
+      "fg": 28,
+      "fg_date": "2026-12-16"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-17T02:52:48.485624+00:00",
-      "top_score": 22.6,
-      "top_timestamp": "2026-12-16T23:59:53+00:00",
-      "top_previous_close": 22.1,
+      "fetched_utc": "2026-12-17T18:24:33.168639+00:00",
+      "top_score": 32.1,
+      "top_timestamp": "2026-12-17T18:20:03+00:00",
+      "top_previous_close": 22.6,
       "last_points": [
         {
-          "t_utc": "2026-12-15T00:00",
-          "v": 24.0
-        },
-        {
           "t_utc": "2026-12-16T00:00",
-          "v": 22.6
+          "v": 28.2
         },
         {
-          "t_utc": "2026-12-16T23:59",
-          "v": 22.6
+          "t_utc": "2026-12-17T00:00",
+          "v": 32.1
+        },
+        {
+          "t_utc": "2026-12-17T18:20",
+          "v": 32.1
         }
       ]
     }
@@ -484,7 +489,7 @@
     "long_term_missing": [],
     "missing_tickers": [],
     "lagging_tickers": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "trend_missing": []
   }
 }
