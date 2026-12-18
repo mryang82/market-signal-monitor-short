@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-18T01:59:04.535298+00:00",
+  "timestamp": "2026-12-18T18:17:21.191166+00:00",
   "short_term": {
-    "timestamp": "2026-12-18T01:59:04.534613+00:00",
+    "timestamp": "2026-12-18T18:17:21.190608+00:00",
     "level": "CAUTION_DOWN",
     "score": -3,
     "buy_score": 0,
@@ -35,7 +35,7 @@
         "id": "kre_20d",
         "level": "high",
         "title": "\uc740\ud589 \uc2a4\ud2b8\ub808\uc2a4",
-        "desc": "KRE 20\uc77c -14.6% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
+        "desc": "KRE 20\uc77c -13.0% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
         "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
       }
     ],
@@ -53,23 +53,23 @@
       "VIX9D_VIX_ratio": 0.9558390747992347,
       "VVIX": 92.98999786376953,
       "SKEW": 141.00999450683594,
-      "HYG": 76.08000183105469,
-      "HYG_5d_chg": -0.3405744292744872,
-      "XLP_XLY_ratio": 0.7740227636409169,
-      "XLP_XLY_20d_chg": -0.898682103011128,
-      "DXY": 105.96199798583984,
-      "DXY_20d_chg": 2.023875758844129,
-      "TNX": 4.970999717712402,
-      "TNX_5d_chg_bp": 4.199981689453125,
-      "KRE": 60.540000915527344,
-      "KRE_5d_chg": -7.07597928224204,
-      "KRE_20d_chg": -14.55186701572,
-      "IWM_SPX_ratio": 0.03707155720162465,
-      "IWM_SPX_20d_chg": 1.1428664438545733,
-      "SOXX": 136.83999633789062,
-      "SOXX_20d_chg": -3.265948081934922,
-      "NDX": 27406.294921875,
-      "RUT": 2667.86279296875
+      "HYG": 76.26000213623047,
+      "HYG_5d_chg": 0.40817011250118274,
+      "XLP_XLY_ratio": 0.7630027407885445,
+      "XLP_XLY_20d_chg": -0.25233157590568434,
+      "DXY": 106.05000305175781,
+      "DXY_20d_chg": 2.108610079468809,
+      "TNX": 4.9710001945495605,
+      "TNX_5d_chg_bp": 4.200029373168945,
+      "KRE": 61.33000183105469,
+      "KRE_5d_chg": -3.7960755591298967,
+      "KRE_20d_chg": -13.031757302154222,
+      "IWM_SPX_ratio": 0.036811829173891725,
+      "IWM_SPX_20d_chg": -0.1939075032404869,
+      "SOXX": 148.77999877929688,
+      "SOXX_20d_chg": 4.885436995134174,
+      "NDX": 27406.2890625,
+      "RUT": 2667.860107421875
     },
     "backtest": {
       "PANIC_BUY": {
@@ -187,21 +187,15 @@
           "name": "S&P 500",
           "phase": "\ub454\ud654",
           "desc": "\ucd94\uc138\uc120 \uc704\uc9c0\ub9cc \ud798 \ube60\uc9c0\ub294 \uc911",
-          "week": "2026-12-11",
+          "week": "2026-12-18",
           "since": "2026-11-06",
-          "weeks_in_phase": 6,
+          "weeks_in_phase": 7,
           "prev_phase": "\uac15\uc138",
-          "gap_pct": -2.13,
-          "xz": -0.24,
-          "yz": -1.22,
+          "gap_pct": -1.82,
+          "xz": -0.21,
+          "yz": -1.12,
           "near_boundary": true,
           "trail": [
-            {
-              "d": "2026-09-25",
-              "x": 0.8,
-              "y": -0.04,
-              "q": 1
-            },
             {
               "d": "2026-10-02",
               "x": 0.78,
@@ -267,6 +261,12 @@
               "x": -0.24,
               "y": -1.22,
               "q": 2
+            },
+            {
+              "d": "2026-12-18",
+              "x": -0.21,
+              "y": -1.12,
+              "q": 2
             }
           ],
           "recent_changes": [
@@ -296,21 +296,15 @@
           "name": "\ub098\uc2a4\ub2e5100",
           "phase": "\uc57d\uc138",
           "desc": "\ucd94\uc138\uc120 \uc544\ub798 + \ud558\ub77d \uc9c4\ud589",
-          "week": "2026-12-11",
+          "week": "2026-12-18",
           "since": "2026-11-20",
-          "weeks_in_phase": 4,
+          "weeks_in_phase": 5,
           "prev_phase": "\ub454\ud654",
-          "gap_pct": -5.36,
-          "xz": -0.46,
-          "yz": -1.35,
+          "gap_pct": -4.02,
+          "xz": -0.34,
+          "yz": -1.21,
           "near_boundary": false,
           "trail": [
-            {
-              "d": "2026-09-25",
-              "x": 0.84,
-              "y": -0.43,
-              "q": 2
-            },
             {
               "d": "2026-10-02",
               "x": 0.9,
@@ -376,6 +370,12 @@
               "x": -0.46,
               "y": -1.35,
               "q": 3
+            },
+            {
+              "d": "2026-12-18",
+              "x": -0.34,
+              "y": -1.21,
+              "q": 3
             }
           ],
           "recent_changes": [
@@ -405,7 +405,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-18T01:48:40.235111+00:00",
+    "timestamp": "2026-12-18T18:05:17.637477+00:00",
     "level": "NEUTRAL",
     "score": -0.11,
     "regime": "LATE_CYCLE",
@@ -417,14 +417,14 @@
     "vix": 20.4,
     "vix_3m": 20.1,
     "vix_3m_ago": 14.2,
-    "fg": 32,
+    "fg": 37,
     "fg_1m_ago": 26,
     "rsi_w": 39.7,
-    "hy": 389,
+    "hy": 371,
     "hy_6m_ago": 266,
     "yc": 0.19,
     "missing": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
@@ -433,7 +433,7 @@
     },
     "late_cycle": {
       "status": "ACTIVE",
-      "hy": 389,
+      "hy": 371,
       "hy_threshold": 350.0,
       "yc": 0.19,
       "yc_threshold": 0.3,
@@ -441,31 +441,31 @@
     },
     "asof": "2026-12-17",
     "fg_date": "2026-12-17",
-    "fg_provisional": true,
+    "fg_provisional": false,
     "confirmed": {
-      "date": "2026-12-16",
-      "level": "WATCH",
-      "score": 2.47,
-      "fg": 28,
-      "fg_date": "2026-12-16"
+      "date": "2026-12-17",
+      "level": "NEUTRAL",
+      "score": -0.11,
+      "fg": 37,
+      "fg_date": "2026-12-17"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-18T01:48:40.214079+00:00",
-      "top_score": 32.0,
-      "top_timestamp": "2026-12-17T23:59:52+00:00",
-      "top_previous_close": 22.6,
+      "fetched_utc": "2026-12-18T18:05:17.632324+00:00",
+      "top_score": 40.7,
+      "top_timestamp": "2026-12-18T17:47:11+00:00",
+      "top_previous_close": 32.0,
       "last_points": [
         {
-          "t_utc": "2026-12-16T00:00",
-          "v": 28.2
-        },
-        {
           "t_utc": "2026-12-17T00:00",
-          "v": 32.0
+          "v": 37.4
         },
         {
-          "t_utc": "2026-12-17T23:59",
-          "v": 32.0
+          "t_utc": "2026-12-18T00:00",
+          "v": 40.7
+        },
+        {
+          "t_utc": "2026-12-18T17:47",
+          "v": 40.7
         }
       ]
     }
@@ -478,16 +478,8 @@
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
-    "lagging_tickers": [
-      "HYG",
-      "IWM",
-      "KRE",
-      "SOXX",
-      "TLT",
-      "XLP",
-      "XLY"
-    ],
-    "intraday_excluded": false,
+    "lagging_tickers": [],
+    "intraday_excluded": true,
     "trend_missing": []
   }
 }
