@@ -1,12 +1,12 @@
 {
   "digest": {
-    "date": "2026-12-16",
-    "v8": "WATCH",
-    "v2": "CAUTION_UP",
+    "date": "2026-12-17",
+    "v8": "NEUTRAL",
+    "v2": "CAUTION_DOWN",
     "lc": "ACTIVE"
   },
   "last_level": "BASE",
-  "last_run": "2026-12-17T18:34:27.094196+00:00",
+  "last_run": "2026-12-18T01:35:49.897389+00:00",
   "missing_notified": [],
   "last_ndx_event": "2026-11-02",
   "trend_modes": {

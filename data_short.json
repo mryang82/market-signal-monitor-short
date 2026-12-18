@@ -1,36 +1,26 @@
 {
-  "timestamp": "2026-12-17T18:34:27.092641+00:00",
-  "level": "CAUTION_UP",
-  "score": 2,
-  "buy_score": 2,
-  "sell_score": -6,
+  "timestamp": "2026-12-18T01:35:48.551621+00:00",
+  "level": "CAUTION_DOWN",
+  "score": -3,
+  "buy_score": 0,
+  "sell_score": -3,
   "pillars": {
-    "A_price_momentum": 2,
-    "B_drawdown": 2,
+    "A_price_momentum": 1,
+    "B_drawdown": 1,
     "C_credit_rotation": 0,
-    "D_macro_stress": 2
+    "D_macro_stress": 1
   },
-  "triggers_buy": [
-    {
-      "name": "SPX 5d -3~-5%",
-      "weight": 2
-    }
-  ],
+  "triggers_buy": [],
   "triggers_sell": [
     {
-      "name": "SPX 20d < -3%",
-      "weight": 2,
+      "name": "SPX < MA50 -3%",
+      "weight": 1,
       "pillar": "A"
     },
     {
-      "name": "SPX MA200 -5~-10% (downtrend)",
-      "weight": 2,
+      "name": "SPX MA200 -2~-5%",
+      "weight": 1,
       "pillar": "B"
-    },
-    {
-      "name": "DXY 20d > +3% (USD strength)",
-      "weight": 2,
-      "pillar": "D"
     },
     {
       "name": "VIX 18-25 (elevated)",
@@ -48,27 +38,27 @@
     }
   ],
   "indicators": {
-    "SPX": 6974.080078125,
-    "SPX_5d_chg": -3.91274475131298,
-    "SPX_20d_chg": -4.992142498655494,
-    "SPX_pct_above_MA50": -6.518766752975513,
-    "SPX_pct_above_MA200": -5.4416631621076235,
-    "VIX": 23.770000457763672,
-    "VIX_5d_chg": 14.66474183626245,
-    "VIX3M": 24.510000228881836,
-    "VIX_VIX3M_ratio": 0.9698082511543117,
-    "VIX9D": 23.25,
-    "VIX9D_VIX_ratio": 0.97812366648088,
-    "VVIX": 99.88999938964844,
-    "SKEW": 139.52000427246094,
+    "SPX": 7196.60009765625,
+    "SPX_5d_chg": 2.1291249101350385,
+    "SPX_20d_chg": -1.734519455364214,
+    "SPX_pct_above_MA50": -3.379334591157912,
+    "SPX_pct_above_MA200": -2.446249336977313,
+    "VIX": 20.3799991607666,
+    "VIX_5d_chg": -22.302708667798033,
+    "VIX3M": 22.010000228881836,
+    "VIX_VIX3M_ratio": 0.9259427055354446,
+    "VIX9D": 19.479999542236328,
+    "VIX9D_VIX_ratio": 0.9558390747992347,
+    "VVIX": 92.98999786376953,
+    "SKEW": 141.00999450683594,
     "HYG": 76.08000183105469,
     "HYG_5d_chg": -0.3405744292744872,
     "XLP_XLY_ratio": 0.7740227636409169,
     "XLP_XLY_20d_chg": -0.898682103011128,
-    "DXY": 106.62000274658203,
-    "DXY_20d_chg": 3.0244515870342603,
-    "TNX": 4.894999980926514,
-    "TNX_5d_chg_bp": -4.199981689453125,
+    "DXY": 105.9520034790039,
+    "DXY_20d_chg": 2.0142527020588386,
+    "TNX": 4.970999717712402,
+    "TNX_5d_chg_bp": 4.199981689453125,
     "KRE": 60.540000915527344,
     "KRE_5d_chg": -7.07597928224204,
     "KRE_20d_chg": -14.55186701572,
@@ -76,8 +66,8 @@
     "IWM_SPX_20d_chg": 1.1428664438545733,
     "SOXX": 136.83999633789062,
     "SOXX_20d_chg": -3.265948081934922,
-    "NDX": 26252.6796875,
-    "RUT": 2606.77001953125
+    "NDX": 27406.294921875,
+    "RUT": 2667.86279296875
   },
   "backtest": {
     "PANIC_BUY": {
@@ -112,16 +102,16 @@
   },
   "ndx_dd": {
     "grade": "\u2605\u2605",
-    "ndx": 26252.68,
-    "ndx_date": "2026-12-16",
-    "dd_pct": -15.92,
+    "ndx": 27406.29,
+    "ndx_date": "2026-12-17",
+    "dd_pct": -12.23,
     "high_52w": 31224.47,
     "high_52w_date": "2026-10-06",
     "trigger_level": 28102.0,
     "triggered_today": false,
     "active": false,
     "last_event_date": "2026-11-02",
-    "days_since_event": 31,
+    "days_since_event": 32,
     "backtest": {
       "period": "2011-2026",
       "events": 21,
@@ -149,10 +139,10 @@
         "sma10": 7344.8,
         "gap_pct": -0.0,
         "changed_this_month": true,
-        "live_price": 6974.08,
-        "live_date": "2026-12-16",
-        "live_sma10": 7354.32,
-        "live_gap_pct": -5.17,
+        "live_price": 7196.6,
+        "live_date": "2026-12-17",
+        "live_sma10": 7376.57,
+        "live_gap_pct": -2.44,
         "live_mode": "DEFENSE",
         "flip_risk": false
       },
@@ -165,10 +155,10 @@
         "sma10": 28035.18,
         "gap_pct": -3.46,
         "changed_this_month": true,
-        "live_price": 26252.68,
-        "live_date": "2026-12-16",
-        "live_sma10": 28164.45,
-        "live_gap_pct": -6.79,
+        "live_price": 27406.29,
+        "live_date": "2026-12-17",
+        "live_sma10": 28279.81,
+        "live_gap_pct": -3.09,
         "live_mode": "DEFENSE",
         "flip_risk": false
       }
