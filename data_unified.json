@@ -1,35 +1,19 @@
 {
-  "timestamp": "2026-12-18T18:17:21.191166+00:00",
+  "timestamp": "2026-12-19T01:27:12.148155+00:00",
   "short_term": {
-    "timestamp": "2026-12-18T18:17:21.190608+00:00",
-    "level": "CAUTION_DOWN",
-    "score": -3,
+    "timestamp": "2026-12-19T01:27:12.147456+00:00",
+    "level": "NEUTRAL",
+    "score": 0,
     "buy_score": 0,
-    "sell_score": -3,
+    "sell_score": 0,
     "pillars": {
-      "A_price_momentum": 1,
-      "B_drawdown": 1,
+      "A_price_momentum": 0,
+      "B_drawdown": 0,
       "C_credit_rotation": 0,
-      "D_macro_stress": 1
+      "D_macro_stress": 0
     },
     "triggers_buy": [],
-    "triggers_sell": [
-      {
-        "name": "SPX < MA50 -3%",
-        "weight": 1,
-        "pillar": "A"
-      },
-      {
-        "name": "SPX MA200 -2~-5%",
-        "weight": 1,
-        "pillar": "B"
-      },
-      {
-        "name": "VIX 18-25 (elevated)",
-        "weight": 1,
-        "pillar": "D"
-      }
-    ],
+    "triggers_sell": [],
     "context_alerts": [
       {
         "id": "kre_20d",
@@ -40,27 +24,27 @@
       }
     ],
     "indicators": {
-      "SPX": 7196.60009765625,
-      "SPX_5d_chg": 2.1291249101350385,
-      "SPX_20d_chg": -1.734519455364214,
-      "SPX_pct_above_MA50": -3.379334591157912,
-      "SPX_pct_above_MA200": -2.446249336977313,
-      "VIX": 20.3799991607666,
-      "VIX_5d_chg": -22.302708667798033,
-      "VIX3M": 22.010000228881836,
-      "VIX_VIX3M_ratio": 0.9259427055354446,
-      "VIX9D": 19.479999542236328,
-      "VIX9D_VIX_ratio": 0.9558390747992347,
-      "VVIX": 92.98999786376953,
-      "SKEW": 141.00999450683594,
+      "SPX": 7301.330078125,
+      "SPX_5d_chg": 3.327971996852308,
+      "SPX_20d_chg": 1.7489265859649938,
+      "SPX_pct_above_MA50": -1.8509489403858437,
+      "SPX_pct_above_MA200": -1.058138635325645,
+      "VIX": 17.389999389648438,
+      "VIX_5d_chg": -25.204303700436824,
+      "VIX3M": 20.290000915527344,
+      "VIX_VIX3M_ratio": 0.8570723807282029,
+      "VIX9D": 14.289999961853027,
+      "VIX9D_VIX_ratio": 0.8217366568948407,
+      "VVIX": 87.58000183105469,
+      "SKEW": 147.38999938964844,
       "HYG": 76.26000213623047,
       "HYG_5d_chg": 0.40817011250118274,
       "XLP_XLY_ratio": 0.7630027407885445,
       "XLP_XLY_20d_chg": -0.25233157590568434,
-      "DXY": 106.05000305175781,
-      "DXY_20d_chg": 2.108610079468809,
-      "TNX": 4.9710001945495605,
-      "TNX_5d_chg_bp": 4.200029373168945,
+      "DXY": 106.44100189208984,
+      "DXY_20d_chg": 2.445621105768736,
+      "TNX": 4.979000091552734,
+      "TNX_5d_chg_bp": 9.600019454956055,
       "KRE": 61.33000183105469,
       "KRE_5d_chg": -3.7960755591298967,
       "KRE_20d_chg": -13.031757302154222,
@@ -68,8 +52,8 @@
       "IWM_SPX_20d_chg": -0.1939075032404869,
       "SOXX": 148.77999877929688,
       "SOXX_20d_chg": 4.885436995134174,
-      "NDX": 27406.2890625,
-      "RUT": 2667.860107421875
+      "NDX": 27826.76171875,
+      "RUT": 2687.167724609375
     },
     "backtest": {
       "PANIC_BUY": {
@@ -104,16 +88,16 @@
     },
     "ndx_dd": {
       "grade": "\u2605\u2605",
-      "ndx": 27406.29,
-      "ndx_date": "2026-12-17",
-      "dd_pct": -12.23,
+      "ndx": 27826.76,
+      "ndx_date": "2026-12-18",
+      "dd_pct": -10.88,
       "high_52w": 31224.47,
       "high_52w_date": "2026-10-06",
       "trigger_level": 28102.0,
       "triggered_today": false,
       "active": false,
       "last_event_date": "2026-11-02",
-      "days_since_event": 32,
+      "days_since_event": 33,
       "backtest": {
         "period": "2011-2026",
         "events": 21,
@@ -141,10 +125,10 @@
           "sma10": 7344.8,
           "gap_pct": -0.0,
           "changed_this_month": true,
-          "live_price": 7196.6,
-          "live_date": "2026-12-17",
-          "live_sma10": 7376.57,
-          "live_gap_pct": -2.44,
+          "live_price": 7301.33,
+          "live_date": "2026-12-18",
+          "live_sma10": 7387.05,
+          "live_gap_pct": -1.16,
           "live_mode": "DEFENSE",
           "flip_risk": false
         },
@@ -157,10 +141,10 @@
           "sma10": 28035.18,
           "gap_pct": -3.46,
           "changed_this_month": true,
-          "live_price": 27406.29,
-          "live_date": "2026-12-17",
-          "live_sma10": 28279.81,
-          "live_gap_pct": -3.09,
+          "live_price": 27826.76,
+          "live_date": "2026-12-18",
+          "live_sma10": 28321.85,
+          "live_gap_pct": -1.75,
           "live_mode": "DEFENSE",
           "flip_risk": false
         }
@@ -191,9 +175,9 @@
           "since": "2026-11-06",
           "weeks_in_phase": 7,
           "prev_phase": "\uac15\uc138",
-          "gap_pct": -1.82,
-          "xz": -0.21,
-          "yz": -1.12,
+          "gap_pct": -1.76,
+          "xz": -0.2,
+          "yz": -1.11,
           "near_boundary": true,
           "trail": [
             {
@@ -264,8 +248,8 @@
             },
             {
               "d": "2026-12-18",
-              "x": -0.21,
-              "y": -1.12,
+              "x": -0.2,
+              "y": -1.11,
               "q": 2
             }
           ],
@@ -300,9 +284,9 @@
           "since": "2026-11-20",
           "weeks_in_phase": 5,
           "prev_phase": "\ub454\ud654",
-          "gap_pct": -4.02,
-          "xz": -0.34,
-          "yz": -1.21,
+          "gap_pct": -3.88,
+          "xz": -0.33,
+          "yz": -1.19,
           "near_boundary": false,
           "trail": [
             {
@@ -373,8 +357,8 @@
             },
             {
               "d": "2026-12-18",
-              "x": -0.34,
-              "y": -1.21,
+              "x": -0.33,
+              "y": -1.19,
               "q": 3
             }
           ],
@@ -405,43 +389,43 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-18T18:05:17.637477+00:00",
+    "timestamp": "2026-12-19T01:17:56.196772+00:00",
     "level": "NEUTRAL",
-    "score": -0.11,
+    "score": 0.38,
     "regime": "LATE_CYCLE",
-    "spx": 7197,
+    "spx": 7301,
     "spx_high": 7819,
-    "spx_ma200": 7377,
-    "ixic": 24420,
+    "spx_ma200": 7379,
+    "ixic": 24888,
     "ixic_high": 27600,
-    "vix": 20.4,
+    "vix": 17.4,
     "vix_3m": 20.1,
-    "vix_3m_ago": 14.2,
-    "fg": 37,
-    "fg_1m_ago": 26,
-    "rsi_w": 39.7,
+    "vix_3m_ago": 15.2,
+    "fg": 40,
+    "fg_1m_ago": 30,
+    "rsi_w": 42.4,
     "hy": 371,
     "hy_6m_ago": 266,
-    "yc": 0.19,
+    "yc": 0.18,
     "missing": [],
-    "intraday_excluded": true,
+    "intraday_excluded": false,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
-      "gap": 1.61,
+      "gap": 1.12,
       "capped": null
     },
     "late_cycle": {
       "status": "ACTIVE",
       "hy": 371,
       "hy_threshold": 350.0,
-      "yc": 0.19,
+      "yc": 0.18,
       "yc_threshold": 0.3,
       "desc": "LATE_CYCLE: HY 350bp \uc774\uc0c1 \uadf8\ub9ac\uace0 2s10s 0.3% \ubbf8\ub9cc \u2192 \ub9e4\ub3c4 \uac00\uc911\uce58 1.10x, \ub9e4\uc218 0.95x"
     },
-    "asof": "2026-12-17",
-    "fg_date": "2026-12-17",
-    "fg_provisional": false,
+    "asof": "2026-12-18",
+    "fg_date": "2026-12-18",
+    "fg_provisional": true,
     "confirmed": {
       "date": "2026-12-17",
       "level": "NEUTRAL",
@@ -450,9 +434,9 @@
       "fg_date": "2026-12-17"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-18T18:05:17.632324+00:00",
-      "top_score": 40.7,
-      "top_timestamp": "2026-12-18T17:47:11+00:00",
+      "fetched_utc": "2026-12-19T01:17:56.174382+00:00",
+      "top_score": 40.4,
+      "top_timestamp": "2026-12-18T23:59:51+00:00",
       "top_previous_close": 32.0,
       "last_points": [
         {
@@ -461,11 +445,11 @@
         },
         {
           "t_utc": "2026-12-18T00:00",
-          "v": 40.7
+          "v": 40.4
         },
         {
-          "t_utc": "2026-12-18T17:47",
-          "v": 40.7
+          "t_utc": "2026-12-18T23:59",
+          "v": 40.4
         }
       ]
     }
@@ -478,8 +462,16 @@
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
-    "lagging_tickers": [],
-    "intraday_excluded": true,
+    "lagging_tickers": [
+      "HYG",
+      "IWM",
+      "KRE",
+      "SOXX",
+      "TLT",
+      "XLP",
+      "XLY"
+    ],
+    "intraday_excluded": false,
     "trend_missing": []
   }
 }
