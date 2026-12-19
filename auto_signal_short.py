@@ -64,16 +64,56 @@ def is_intraday_now():
     return now.weekday() < 5 and (now.hour, now.minute) < (16, 15)
 
 
-def drop_intraday_bar(series):
+_BAR_LOG = {}   # 티커별 받은 원본 마지막 봉 기록 (종가 누락 원인 추적, 2026-12-19)
+
+
+def drop_intraday_bar(series, name=None):
     """마지막 봉이 뉴욕 기준 오늘이고 16:15 전이면 제거 (장중 가격으로 판정하지 않음, 2026-10-29 감사)"""
     if series is None or len(series) == 0:
         return series
     last = series.index[-1]
     last_date = (last.tz_convert(_NY) if getattr(last, "tzinfo", None) else last).date()
     now = datetime.now(_NY)
-    if last_date == now.date() and (now.hour, now.minute) < (16, 15):
+    dropped = last_date == now.date() and (now.hour, now.minute) < (16, 15)
+    if name:
+        _BAR_LOG[name] = {"raw_last": str(last_date), "raw_value": round(float(series.iloc[-1]), 4),
+                          "prev": str(series.index[-2].date()) if len(series) > 1 else None,
+                          "dropped_as_intraday": dropped}
+    if dropped:
         return series.iloc[:-1]
     return series
+
+
+def expected_last_close(now=None):
+    """지금(뉴욕) 기준 이미 확정됐어야 할 마지막 NYSE 종가일. 달력 모듈이 없으면 None (2026-12-19).
+    12/16 아침 실행 3회가 12/15 종가 없이 12/14 값으로 판정한 사례 → 감지용."""
+    try:
+        import exchange_calendars as xcals
+        cal = xcals.get_calendar("XNYS")
+        now = now or datetime.now(_NY)
+        d = pd.Timestamp(now.date())
+        if cal.is_session(d):
+            return d.date() if (now.hour, now.minute) >= (16, 15) else cal.previous_session(d).date()
+        return cal.date_to_session(d, "previous").date()
+    except Exception as e:
+        print(f"   ⚠️ 거래일 달력 사용 불가: {str(e)[:60]}")
+        return None
+
+
+def stale_close_check(market_data, long_data):
+    """SPX 마지막 봉과 v8 판정 종가일(asof)이 있어야 할 종가일보다 이른지. 표시·로그용"""
+    exp = expected_last_close()
+    spx = market_data.get("SPX")
+    spx_last = spx.index[-1].date() if spx is not None and len(spx) else None
+    v8_asof = (long_data or {}).get("asof")
+    stale = []
+    if exp and spx_last and spx_last < exp:
+        stale.append("v2")
+    if exp and v8_asof and v8_asof < str(exp):
+        stale.append("v8")
+    return {"expected_close": str(exp) if exp else None,
+            "spx_last_close": str(spx_last) if spx_last else None,
+            "v8_asof": v8_asof, "stale_close": stale, "spx_bar": _BAR_LOG.get("SPX")}
 
 
 def stale_limit_hours():
@@ -160,7 +200,7 @@ def fetch_yfinance(period="6mo"):
             if hist is None or len(hist) == 0:
                 failed.append(name)
                 continue
-            data[name] = drop_intraday_bar(hist["Close"].dropna())
+            data[name] = drop_intraday_bar(hist["Close"].dropna(), name)
         except Exception as e:
             print(f"   ❌ {name}: {str(e)[:50]}")
             failed.append(name)
@@ -1184,6 +1224,11 @@ def main():
         "intraday_excluded": is_intraday_now(),
     }
     print(f"   v8 경과 {health['long_term_age_h']}h · 묵음 {health['long_term_stale']} · 장중 제외 {health['intraday_excluded']}")
+    health.update(stale_close_check(market_data, long_data))
+    print(f"   종가일: 있어야 할 {health['expected_close']} · SPX {health['spx_last_close']} · v8 {health['v8_asof']}"
+          f" · 원본 마지막 봉 {health['spx_bar']}")
+    if health["stale_close"]:
+        print(f"   ⚠️ 종가 누락 의심: {health['stale_close']} (있어야 할 {health['expected_close']})")
 
     # 6. 충돌 신호 — 운영 제외 (미수신 안내만)
     long_level = long_data.get("level") if long_data else None
