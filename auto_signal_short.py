@@ -711,7 +711,7 @@ def format_ndx_dd_message(sig):
         f"장기(1986~): {bt.get('long', '-')}",
         "",
         f"⚠️ {bt.get('long_fail', bt['worst'])}",
-        "→ 한 번에 사지 말고 분할 매수 전제. 이후 월말에 방어 모드로 바뀌면 50%로 줄인다",
+        "→ 할 일: 팔지 않고 보유 유지. 새로 넣을 돈이 있을 때만 3~4회 분할 매수. 이후 월말에 방어 모드로 바뀌면 50%로 줄인다",
     ]
     return "\n".join(lines)
 
@@ -993,7 +993,8 @@ def format_telegram_message(short_sig, long_data, alerts, indicators):
         lines.append("<i>참고 — 아무 날과 차이 작음 · 현 포지션 유지</i>")
     if short_sig["level"] == "PANIC_BUY":
         lines.append("2011~ 사건 12회 중 9회 12M+15% (아무 날 46%) · 1990~ 26회 중 14회 (기준선 39%)")
-        lines.append("<i>2000~2010 약세장에선 11회 중 2회 — 방어 모드 중이면 주식 50% 안에서만 분할 매수</i>")
+        lines.append("<i>2000~2010 약세장에선 11회 중 2회</i>")
+        lines.append("→ 할 일: 팔지 않고 보유 유지. 새로 넣을 돈이 있을 때만 분할 매수. 방어 모드 중이면 주식 50% 유지(이 신호로 늘리지 않음)")
     lines.append("")
     
     # 장기 신호
@@ -1100,6 +1101,38 @@ def format_digest(prev, cur, data_date, short_sig, long_data, ndx_dd, trend):
         lines.append(f"• 추세 방어 이번 달 진행: {t}")
     if (long_data or {}).get("fg_provisional"):
         lines.append("<i>v8은 F&amp;G 잠정값 기준 — 확정값으로 달라지면 다음 요약에 반영</i>")
+    lines.append(f"📅 {kst_now_str()} KST")
+    return "\n".join(lines)
+
+
+def rejudge_skipped(market_data, last_close, data_date):
+    """직전에 처리한 종가일(last_close)과 이번 종가일 사이에 판정 없이 지나간 종가일을 다시 판정 (2026-12-21).
+    12/16 아침 실행이 12/15 종가를 건너뛴 사례 → 투매 구간의 하루짜리 PANIC_BUY를 놓치지 않기 위함.
+    반환: [(종가일, v2 신호)] (최근 5일까지)"""
+    spx = market_data.get("SPX")
+    if spx is None or not last_close:
+        return []
+    days = [str(i.date()) for i in spx.index]
+    skipped = [x for x in days if last_close < x < data_date][-5:]
+    out = []
+    for day in skipped:
+        try:
+            cut = {k: v[[str(i.date()) <= day for i in v.index]] for k, v in market_data.items() if v is not None}
+            cut = {k: v for k, v in cut.items() if len(v)}
+            out.append((day, compute_v2_signal(build_indicators(cut))))
+        except Exception as e:
+            print(f"   ⚠️ 건너뛴 종가 {day} 재판정 실패(무시): {type(e).__name__}: {e}")
+    return out
+
+
+def format_skipped_message(hits, data_date, cur_level):
+    lines = ["🟢 <b>건너뛴 종가 재판정: 단기 PANIC_BUY였음</b>"]
+    for day, sig in hits:
+        lines.append(f"📅 {html.escape(day)} 종가 기준 <b>{html.escape(sig['level'])}</b> (점수 {sig['score']:+d}) — 그날 실행이 이 종가를 건너뛰어 알림이 없었음")
+    lines.append(f"현재({html.escape(data_date)} 종가): {html.escape(cur_level)} (PANIC_BUY 아님)")
+    lines.append("")
+    lines.append("2011~ 사건 12회 중 9회 12M+15% (아무 날 46%) · 1990~ 26회 중 14회 (기준선 39%)")
+    lines.append("→ 할 일: 팔지 않고 보유 유지. 새로 넣을 돈이 있을 때만 분할 매수. 방어 모드 중이면 주식 50% 유지")
     lines.append(f"📅 {kst_now_str()} KST")
     return "\n".join(lines)
 
@@ -1278,6 +1311,7 @@ def main():
     # last_level에는 '즉시 알림 기준 등급'(PANIC_BUY 또는 BASE)을 기록. 옛 상태값(NEUTRAL 등)은 BASE로 읽음
     last_level = v2_alert_level(state.get("last_level")) if state.get("last_level") else "BASE"
     cur_alert = v2_alert_level(short_sig["level"])
+    state_level_before = last_level   # 이번 실행 전 알림 기준 등급 (건너뛴 종가 알림 판단용)
     sig_missing = sorted(SIGNAL_INPUTS - set(market_data.keys()))
     
     if last_level != cur_alert:
@@ -1338,6 +1372,52 @@ def main():
         if send_telegram(txt + f"\n📅 {kst_now_str()} KST"):
             stale_notified = health["long_term_stale"]
 
+    # 8-3a. 종가 누락 알림 (2026-12-21): 같은 '있어야 할 종가일'에 대해 2회 연속 누락이면 1회
+    #        (장 마감 직후 Yahoo 지연, 단기가 장기보다 먼저 돈 경우의 헛알림 방지)
+    sc = dict(state.get("stale_close") or {})
+    if health.get("stale_close") and health.get("expected_close"):
+        if sc.get("exp") == health["expected_close"]:
+            sc["n"] = int(sc.get("n", 0)) + 1
+        else:
+            sc = {"exp": health["expected_close"], "n": 1, "notified": False}
+        sc["who"] = health["stale_close"]
+        if sc["n"] >= 2 and not sc.get("notified"):
+            bar = health.get("spx_bar") or {}
+            txt = (f"⚠️ <b>종가 누락 의심</b>: {html.escape(', '.join(health['stale_close']))}\n"
+                   f"있어야 할 종가일 {html.escape(str(health['expected_close']))} · "
+                   f"단기(SPX) {html.escape(str(health.get('spx_last_close')))} · 장기(v8) {html.escape(str(health.get('v8_asof')))}\n"
+                   f"Yahoo 원본 마지막 봉 {html.escape(str(bar.get('raw_last')))}"
+                   f"{' (장중 봉으로 제외됨)' if bar.get('dropped_as_intraday') else ''}\n"
+                   f"이 종가는 아직 판정되지 않았습니다. 다음 실행에서 건너뛴 종가를 다시 판정합니다.\n📅 {kst_now_str()} KST")
+            print(f"\n📨 종가 누락 알림: {health['stale_close']} ({health['expected_close']})")
+            if send_telegram(txt):
+                sc["notified"] = True
+    else:
+        sc = {}
+
+    # 8-3b. 건너뛴 종가 재판정 (2026-12-21): 하루짜리 PANIC_BUY를 놓쳤으면 1회 알림 (전송 성공 시에만 기록)
+    last_close = state.get("last_close") or (state.get("digest") or {}).get("date")
+    try:
+        data_date0 = str(market_data["SPX"].index[-1].date())
+        if last_close and data_date0 > last_close:
+            rej = rejudge_skipped(market_data, last_close, data_date0)
+            for day, sg in rej:
+                print(f"\n🔁 건너뛴 종가 재판정: {day} ⇒ {sg['level']} ({sg['score']:+d})")
+            hits = [(day, sg) for day, sg in rej if v2_alert_level(sg["level"]) != "BASE"]
+            # 직전·현재가 PANIC_BUY면 진입·이탈 즉시 알림이 같은 내용을 전하므로 생략
+            if hits and state_level_before == "BASE" and cur_alert == "BASE" and not sig_missing:
+                print(f"\n📨 건너뛴 종가 알림: {[h[0] for h in hits]}")
+                if send_telegram(format_skipped_message(hits, data_date0, short_sig["level"])):
+                    last_close = data_date0
+                else:
+                    print("   ❌ 발송 실패 — 다음 실행에 재시도")
+            else:
+                last_close = data_date0
+        elif not last_close:
+            last_close = data_date0   # 첫 배포: 기준만 기록
+    except Exception as e:
+        print(f"⚠️ 건너뛴 종가 재판정 오류(무시하고 계속): {type(e).__name__}: {e}")
+
     # 8-4. 참고 요약: 종가일마다 한 번, 참고 항목이 직전 요약과 달라졌을 때만 (전송 성공 시에만 기록)
     digest = state.get("digest")
     try:
@@ -1375,6 +1455,8 @@ def main():
         "last_ndx_event": last_ndx_event,
         "trend_modes": trend_state,
         "long_term_stale_notified": stale_notified,
+        "stale_close": sc,
+        "last_close": last_close,
     })
     
     print("\n✅ 완료")
