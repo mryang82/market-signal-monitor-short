@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-22T03:43:24.302182+00:00",
+  "timestamp": "2026-12-22T09:20:54.182987+00:00",
   "short_term": {
-    "timestamp": "2026-12-22T03:43:24.301742+00:00",
+    "timestamp": "2026-12-22T09:20:54.182481+00:00",
     "level": "NEUTRAL",
     "score": 0,
     "buy_score": 0,
@@ -41,10 +41,10 @@
       "HYG_5d_chg": 0.07885044571807054,
       "XLP_XLY_ratio": 0.7423855832614954,
       "XLP_XLY_20d_chg": -7.706519059379257,
-      "DXY": 106.28700256347656,
-      "DXY_20d_chg": 2.386094849375864,
-      "TNX": 5.009999752044678,
-      "TNX_5d_chg_bp": 15.099954605102539,
+      "DXY": 106.16000366210938,
+      "DXY_20d_chg": 2.2637570164561582,
+      "TNX": 5.010000228881836,
+      "TNX_5d_chg_bp": 15.10000228881836,
       "KRE": 60.70000076293945,
       "KRE_5d_chg": -1.3809886022050355,
       "KRE_20d_chg": -11.153394270963446,
@@ -52,8 +52,8 @@
       "IWM_SPX_20d_chg": -1.9469343028857056,
       "SOXX": 147.52000427246094,
       "SOXX_20d_chg": 19.546193232034682,
-      "NDX": 27897.916015625,
-      "RUT": 2695.65869140625
+      "NDX": 27897.919921875,
+      "RUT": 2695.659912109375
     },
     "backtest": {
       "PANIC_BUY": {
@@ -389,9 +389,9 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-22T03:33:39.419022+00:00",
+    "timestamp": "2026-12-22T09:00:29.119565+00:00",
     "level": "NEUTRAL",
-    "score": -0.11,
+    "score": -0.66,
     "regime": "LATE_CYCLE",
     "spx": 7349,
     "spx_high": 7819,
@@ -401,18 +401,18 @@
     "vix": 17.0,
     "vix_3m": 20.2,
     "vix_3m_ago": 15.7,
-    "fg": 40,
+    "fg": 54,
     "fg_1m_ago": 19,
     "rsi_w": 43.7,
     "hy": 365,
     "hy_6m_ago": 265,
     "yc": 0.17,
     "missing": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "proximity": {
       "next_level": "WATCH",
       "next_threshold": 1.5,
-      "gap": 1.61,
+      "gap": 2.16,
       "capped": null
     },
     "late_cycle": {
@@ -434,22 +434,22 @@
       "fg_date": "2026-12-18"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-22T03:33:39.380000+00:00",
-      "top_score": 40.1,
-      "top_timestamp": "2026-12-21T23:59:53+00:00",
-      "top_previous_close": 38.6,
+      "fetched_utc": "2026-12-22T09:00:29.096121+00:00",
+      "top_score": 54.3,
+      "top_timestamp": "2026-12-22T08:39:46+00:00",
+      "top_previous_close": 40.1,
       "last_points": [
         {
-          "t_utc": "2026-12-18T00:00",
-          "v": 44.5
-        },
-        {
           "t_utc": "2026-12-21T00:00",
-          "v": 40.1
+          "v": 54.3
         },
         {
-          "t_utc": "2026-12-21T23:59",
-          "v": 40.1
+          "t_utc": "2026-12-22T00:00",
+          "v": 54.3
+        },
+        {
+          "t_utc": "2026-12-22T08:39",
+          "v": 54.3
         }
       ]
     }
@@ -458,12 +458,12 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.2,
+    "long_term_age_h": 0.3,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
     "lagging_tickers": [],
-    "intraday_excluded": false,
+    "intraday_excluded": true,
     "expected_close": "2026-12-21",
     "spx_last_close": "2026-12-21",
     "v8_asof": "2026-12-21",
