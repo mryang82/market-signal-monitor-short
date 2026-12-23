@@ -6,7 +6,7 @@
     "lc": "ACTIVE"
   },
   "last_level": "BASE",
-  "last_run": "2026-12-23T08:58:20.430829+00:00",
+  "last_run": "2026-12-23T19:40:13.267908+00:00",
   "missing_notified": [],
   "last_ndx_event": "2026-11-02",
   "trend_modes": {
@@ -16,8 +16,8 @@
   "long_term_stale_notified": false,
   "stale_close": {
     "exp": "2026-12-22",
-    "n": 1,
-    "notified": false,
+    "n": 2,
+    "notified": true,
     "who": [
       "v2",
       "v8"
