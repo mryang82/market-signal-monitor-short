@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-24T02:49:39.879613+00:00",
+  "timestamp": "2026-12-24T03:03:10.718799+00:00",
   "short_term": {
-    "timestamp": "2026-12-24T02:49:39.878856+00:00",
+    "timestamp": "2026-12-24T03:03:10.718308+00:00",
     "level": "NEUTRAL",
     "score": 0,
     "buy_score": 0,
@@ -41,8 +41,8 @@
       "HYG_5d_chg": 0.15772228483112993,
       "XLP_XLY_ratio": 0.7464313134738368,
       "XLP_XLY_20d_chg": -4.364499608164363,
-      "DXY": 106.22200012207031,
-      "DXY_20d_chg": 2.323478104423571,
+      "DXY": 106.23100280761719,
+      "DXY_20d_chg": 2.3321503766117857,
       "TNX": 5.0279998779296875,
       "TNX_5d_chg_bp": 13.299989700317383,
       "KRE": 61.0099983215332,
@@ -389,7 +389,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-24T02:39:08.135627+00:00",
+    "timestamp": "2026-12-24T02:56:23.710087+00:00",
     "level": "NEUTRAL",
     "score": -0.66,
     "regime": "LATE_CYCLE",
@@ -434,7 +434,7 @@
       "fg_date": "2026-12-22"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-24T02:39:08.114415+00:00",
+      "fetched_utc": "2026-12-24T02:56:23.682307+00:00",
       "top_score": 48.7,
       "top_timestamp": "2026-12-23T23:59:41+00:00",
       "top_previous_close": 44.1,
@@ -458,7 +458,7 @@
   "version": "v14",
   "health": {
     "long_term_ok": true,
-    "long_term_age_h": 0.2,
+    "long_term_age_h": 0.1,
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
