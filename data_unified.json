@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-29T09:51:00.412382+00:00",
+  "timestamp": "2026-12-29T20:55:25.151020+00:00",
   "short_term": {
-    "timestamp": "2026-12-29T09:51:00.269440+00:00",
+    "timestamp": "2026-12-29T20:55:25.150339+00:00",
     "level": "NEUTRAL",
     "score": 0,
     "buy_score": 0,
@@ -389,7 +389,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-29T09:41:48.588101+00:00",
+    "timestamp": "2026-12-29T20:45:51.562731+00:00",
     "level": "NEUTRAL",
     "score": -0.11,
     "regime": "LATE_CYCLE",
@@ -401,11 +401,11 @@
     "vix": 15.4,
     "vix_3m": 20.2,
     "vix_3m_ago": 16.3,
-    "fg": 52,
+    "fg": 51,
     "fg_1m_ago": 29,
     "rsi_w": 43.2,
-    "hy": 353,
-    "hy_6m_ago": 280,
+    "hy": 352,
+    "hy_6m_ago": 275,
     "yc": 0.19,
     "missing": [],
     "intraday_excluded": true,
@@ -417,7 +417,7 @@
     },
     "late_cycle": {
       "status": "ACTIVE",
-      "hy": 353,
+      "hy": 352,
       "hy_threshold": 350.0,
       "yc": 0.19,
       "yc_threshold": 0.3,
@@ -425,31 +425,31 @@
     },
     "asof": "2026-12-28",
     "fg_date": "2026-12-28",
-    "fg_provisional": true,
+    "fg_provisional": false,
     "confirmed": {
-      "date": "2026-12-24",
+      "date": "2026-12-28",
       "level": "NEUTRAL",
-      "score": -0.66,
-      "fg": 52,
-      "fg_date": "2026-12-24"
+      "score": -0.11,
+      "fg": 51,
+      "fg_date": "2026-12-28"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-29T09:41:48.548635+00:00",
-      "top_score": 52.2,
-      "top_timestamp": "2026-12-29T09:24:31+00:00",
+      "fetched_utc": "2026-12-29T20:45:51.558299+00:00",
+      "top_score": 48.6,
+      "top_timestamp": "2026-12-29T20:43:53+00:00",
       "top_previous_close": 52.3,
       "last_points": [
         {
           "t_utc": "2026-12-28T00:00",
-          "v": 52.2
+          "v": 50.7
         },
         {
           "t_utc": "2026-12-29T00:00",
-          "v": 52.2
+          "v": 48.7
         },
         {
-          "t_utc": "2026-12-29T09:24",
-          "v": 52.2
+          "t_utc": "2026-12-29T20:43",
+          "v": 48.6
         }
       ]
     }
@@ -469,10 +469,10 @@
     "v8_asof": "2026-12-28",
     "stale_close": [],
     "spx_bar": {
-      "raw_last": "2026-12-28",
-      "raw_value": 7418.9702,
-      "prev": "2026-12-24",
-      "dropped_as_intraday": false
+      "raw_last": "2026-12-29",
+      "raw_value": 7393.02,
+      "prev": "2026-12-28",
+      "dropped_as_intraday": true
     },
     "trend_missing": []
   }
