@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-31T01:59:59.219521+00:00",
+  "timestamp": "2026-12-31T02:51:43.877029+00:00",
   "short_term": {
-    "timestamp": "2026-12-31T01:59:59.219057+00:00",
+    "timestamp": "2026-12-31T02:51:43.876293+00:00",
     "level": "NEUTRAL",
     "score": 0,
     "buy_score": 0,
@@ -19,7 +19,7 @@
         "id": "kre_20d",
         "level": "high",
         "title": "\uc740\ud589 \uc2a4\ud2b8\ub808\uc2a4",
-        "desc": "KRE 20\uc77c -11.9% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
+        "desc": "KRE 20\uc77c -12.8% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
         "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
       }
     ],
@@ -37,21 +37,21 @@
       "VIX9D_VIX_ratio": 0.8799049024530635,
       "VVIX": 85.18000030517578,
       "SKEW": 149.13999938964844,
-      "HYG": 76.27999877929688,
-      "HYG_5d_chg": 0.15755660637815083,
-      "XLP_XLY_ratio": 0.753588914403243,
-      "XLP_XLY_20d_chg": -0.6148315827258499,
-      "DXY": 106.98400115966797,
-      "DXY_20d_chg": 2.1619556078817714,
+      "HYG": 76.08000183105469,
+      "HYG_5d_chg": -0.05254980830796674,
+      "XLP_XLY_ratio": 0.7486403657856406,
+      "XLP_XLY_20d_chg": 0.4114371656902316,
+      "DXY": 107.02300262451172,
+      "DXY_20d_chg": 2.1991991758621987,
       "TNX": 5.056000232696533,
       "TNX_5d_chg_bp": 4.500007629394531,
-      "KRE": 61.18000030517578,
-      "KRE_5d_chg": 0.790773535754874,
-      "KRE_20d_chg": -11.869775397740723,
-      "IWM_SPX_ratio": 0.03605648146906787,
-      "IWM_SPX_20d_chg": -3.2071949823410995,
-      "SOXX": 139.97000122070312,
-      "SOXX_20d_chg": 1.4937259835341,
+      "KRE": 60.099998474121094,
+      "KRE_5d_chg": -0.8414488221327732,
+      "KRE_20d_chg": -12.759473063441696,
+      "IWM_SPX_ratio": 0.035797880676178666,
+      "IWM_SPX_20d_chg": -3.7983864462251216,
+      "SOXX": 137.82000732421875,
+      "SOXX_20d_chg": -4.859860041744158,
       "NDX": 27555.18359375,
       "RUT": 2645.174560546875
     },
@@ -389,7 +389,7 @@
     }
   },
   "long_term": {
-    "timestamp": "2026-12-31T01:53:05.064139+00:00",
+    "timestamp": "2026-12-31T02:43:03.728943+00:00",
     "level": "NEUTRAL",
     "score": 0.38,
     "regime": "LATE_CYCLE",
@@ -434,7 +434,7 @@
       "fg_date": "2026-12-29"
     },
     "fg_debug": {
-      "fetched_utc": "2026-12-31T01:53:05.041345+00:00",
+      "fetched_utc": "2026-12-31T02:43:03.698911+00:00",
       "top_score": 44.4,
       "top_timestamp": "2026-12-30T23:59:53+00:00",
       "top_previous_close": 49.2,
@@ -462,15 +462,7 @@
     "long_term_stale": false,
     "long_term_missing": [],
     "missing_tickers": [],
-    "lagging_tickers": [
-      "HYG",
-      "IWM",
-      "KRE",
-      "SOXX",
-      "TLT",
-      "XLP",
-      "XLY"
-    ],
+    "lagging_tickers": [],
     "intraday_excluded": false,
     "expected_close": "2026-12-30",
     "spx_last_close": "2026-12-30",
