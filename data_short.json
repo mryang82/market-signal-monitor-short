@@ -1,23 +1,29 @@
 {
-  "timestamp": "2027-01-01T02:14:39.537335+00:00",
+  "timestamp": "2027-01-01T02:57:31.702240+00:00",
   "level": "NEUTRAL",
   "score": 0,
   "buy_score": 0,
-  "sell_score": 0,
+  "sell_score": -2,
   "pillars": {
     "A_price_momentum": 0,
     "B_drawdown": 0,
-    "C_credit_rotation": 0,
+    "C_credit_rotation": 2,
     "D_macro_stress": 0
   },
   "triggers_buy": [],
-  "triggers_sell": [],
+  "triggers_sell": [
+    {
+      "name": "HYG 5d < -0.8%",
+      "weight": 2,
+      "pillar": "C"
+    }
+  ],
   "context_alerts": [
     {
       "id": "kre_20d",
       "level": "high",
       "title": "\uc740\ud589 \uc2a4\ud2b8\ub808\uc2a4",
-      "desc": "KRE 20\uc77c -12.8% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
+      "desc": "KRE 20\uc77c -12.5% (\uc9c0\ubc29\uc740\ud589 \uc57d\uc138)",
       "backtest": "\ucc38\uace0 \uc815\ubcf4 \u2014 \ub2e8\ub3c5 \ud6a8\uacfc \uac80\uc99d \uc548 \ub428"
     }
   ],
@@ -35,21 +41,21 @@
     "VIX9D_VIX_ratio": 0.8637647977202386,
     "VVIX": 88.19000244140625,
     "SKEW": 148.1999969482422,
-    "HYG": 76.08000183105469,
-    "HYG_5d_chg": -0.05254980830796674,
-    "XLP_XLY_ratio": 0.7486403657856406,
-    "XLP_XLY_20d_chg": 0.4114371656902316,
+    "HYG": 75.58000183105469,
+    "HYG_5d_chg": -0.8136419186586363,
+    "XLP_XLY_ratio": 0.7522040218787235,
+    "XLP_XLY_20d_chg": -0.41727677787181117,
     "DXY": 107.4469985961914,
     "DXY_20d_chg": 2.4866485591039433,
     "TNX": 5.199999809265137,
     "TNX_5d_chg_bp": 17.199993133544922,
-    "KRE": 60.099998474121094,
-    "KRE_5d_chg": -0.8414488221327732,
-    "KRE_20d_chg": -12.759473063441696,
-    "IWM_SPX_ratio": 0.035797880676178666,
-    "IWM_SPX_20d_chg": -3.7983864462251216,
-    "SOXX": 137.82000732421875,
-    "SOXX_20d_chg": -4.859860041744158,
+    "KRE": 59.86000061035156,
+    "KRE_5d_chg": -1.8849331959016835,
+    "KRE_20d_chg": -12.549301272264291,
+    "IWM_SPX_ratio": 0.03577676304298752,
+    "IWM_SPX_20d_chg": -4.396463267744655,
+    "SOXX": 135.6699981689453,
+    "SOXX_20d_chg": -3.889207530984007,
     "NDX": 27264.361328125,
     "RUT": 2621.442138671875
   },
